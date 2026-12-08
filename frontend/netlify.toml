@@ -1,0 +1,11 @@
+# This file lives in the site's base directory (frontend), so paths are relative to it.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# React Router uses client-side routing (BrowserRouter), so serve index.html
+# for any path that doesn't match a built file (e.g. /rooms/123, /login).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
