@@ -1,7 +1,16 @@
 import os
+import random
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from typing import Dict, Any
+
+# In-memory store for OTP verification
+OTP_STORE: Dict[str, Dict[str, Any]] = {}
+
+
+def generate_otp(length: int = 6) -> str:
+    return "".join(str(random.randint(0, 9)) for _ in range(length))
 
 
 def send_email_otp(recipient_email: str, otp: str, full_name: str = "User") -> bool:
@@ -47,3 +56,8 @@ def send_email_otp(recipient_email: str, otp: str, full_name: str = "User") -> b
     except Exception as e:
         print(f"[EMAIL OTP FALLBACK] SMTP failed ({e}) | Use OTP: {otp}")
         return False
+
+
+def send_mobile_otp(mobile: str, otp: str) -> bool:
+    print(f"[MOBILE OTP] Mobile: {mobile} | OTP: {otp}")
+    return True
